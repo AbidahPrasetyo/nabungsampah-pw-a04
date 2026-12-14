@@ -11,7 +11,7 @@ class Database
     private string $host = '127.0.0.1';
     private string $dbName = 'db_nabungsampah';
     private string $username = 'root';
-    private string $password = 'Renren21';
+    private string $password = '';
     private ?PDO $conn = null;
 
     public function getConnection(): PDO
