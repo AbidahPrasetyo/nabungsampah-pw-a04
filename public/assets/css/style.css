@@ -1,0 +1,214 @@
+:root {
+    --ns-primary: #5D4037;
+    --ns-primary-dark: #4E342E;
+    --ns-primary-soft: rgba(93, 64, 55, 0.1);
+    --ns-bg: #F8F9FA;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-color: var(--ns-bg);
+    color: #1f2937;
+    overflow-x: hidden;
+}
+
+.font-black-title {
+    font-family: "Segoe UI Black", "Segoe UI", sans-serif;
+    font-weight: 900;
+}
+
+.text-ns-primary {
+    color: var(--ns-primary) !important;
+}
+
+.bg-ns-primary {
+    background-color: var(--ns-primary) !important;
+}
+
+.bg-ns-primary-soft {
+    background-color: var(--ns-primary-soft) !important;
+}
+
+.btn-ns-primary {
+    background-color: var(--ns-primary);
+    border-color: var(--ns-primary);
+    color: #ffffff;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-ns-primary:hover,
+.btn-ns-primary:focus {
+    background-color: var(--ns-primary-dark);
+    border-color: var(--ns-primary-dark);
+    color: #ffffff;
+}
+
+.btn-ns-outline {
+    border: 2px solid var(--ns-primary);
+    color: var(--ns-primary);
+    background-color: transparent;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.btn-ns-outline:hover {
+    background-color: var(--ns-primary);
+    color: #ffffff;
+}
+
+/* Layout Shell (Sidebar Fixed + Main Content) */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.app-sidebar {
+    width: 280px;
+    background-color: #ffffff;
+    border-right: 1px solid #f1f3f5;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1030;
+    transition: transform 0.25s ease;
+}
+
+.app-main {
+    flex: 1;
+    margin-left: 280px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.app-navbar {
+    height: 84px;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #f1f3f5;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.nav-link-bento {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 18px;
+    border-radius: 1rem;
+    color: #6b7280;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.nav-link-bento:hover {
+    color: var(--ns-primary);
+    background-color: var(--ns-primary-soft);
+}
+
+.nav-link-bento.active {
+    background-color: var(--ns-primary);
+    color: #ffffff;
+    box-shadow: 0 10px 20px rgba(93, 64, 55, 0.25);
+}
+
+/* Bento Cards */
+.bento-card {
+    background-color: #ffffff;
+    border-radius: 2rem;
+    border: 1px solid #f1f3f5;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.bento-card:hover {
+    border-color: rgba(93, 64, 55, 0.25);
+}
+
+.bento-banner {
+    background-color: var(--ns-primary);
+    border-radius: 2rem;
+    color: #ffffff;
+    box-shadow: 0 16px 32px rgba(93, 64, 55, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.bento-banner-watermark {
+    position: absolute;
+    right: -20px;
+    bottom: -35px;
+    font-size: 160px;
+    color: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+/* Tabel Rapi */
+.table-bento thead th {
+    background-color: #f9fafb;
+    color: #6b7280;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #f1f3f5;
+    padding: 1rem 1.5rem;
+}
+
+.table-bento tbody td {
+    padding: 1rem 1.5rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f8f9fa;
+}
+
+/* Auth Page Tabs */
+.auth-tab-btn {
+    border-radius: 999px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    transition: all 0.2s ease;
+}
+
+.auth-tab-btn.active {
+    background-color: var(--ns-primary);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(93, 64, 55, 0.25);
+}
+
+/* Responsif Mobile */
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+    }
+    .app-sidebar.show {
+        transform: translateX(0);
+    }
+    .app-main {
+        margin-left: 0;
+    }
+}
+
+/* Aturan Cetak Ekspor PDF Murni CSS */
+@media print {
+    body {
+        background: #ffffff !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+}
