@@ -31,16 +31,16 @@ $userRole   = $_SESSION['user']['role'] ?? 'warga';
                 <i class="bi bi-clock-history fs-5"></i>
                 <span>Riwayat Setoran</span>
             </a>
-        <?php elseif ($userRole === 'pengelola'): ?>
-            <a href="<?= BASE_URL ?>/index.php?page=pengelola-dashboard"
-               class="nav-link-bento <?= $activeMenu === 'pengelola-dashboard' ? 'active' : '' ?>">
-                <i class="bi bi-pencil-square fs-5"></i>
-                <span>Input Setor Langsung</span>
+        <?php elseif ($userRole === 'admin'): ?>
+            <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard"
+               class="nav-link-bento <?= $activeMenu === 'admin-users' ? 'active' : '' ?>">
+                <i class="bi bi-people-fill fs-5"></i>
+                <span>Kelola Data Pengguna</span>
             </a>
-            <a href="<?= BASE_URL ?>/index.php?page=pengelola-riwayat"
-               class="nav-link-bento <?= $activeMenu === 'pengelola-riwayat' ? 'active' : '' ?>">
-                <i class="bi bi-journal-text fs-5"></i>
-                <span>Riwayat &amp; Detail Setoran</span>
+            <a href="<?= BASE_URL ?>/index.php?page=admin-tarif-monitoring"
+               class="nav-link-bento <?= $activeMenu === 'admin-tarif-monitoring' ? 'active' : '' ?>">
+                <i class="bi bi-tags-fill fs-5"></i>
+                <span>Tarif &amp; Monitoring</span>
             </a>
         <?php endif; ?>
     </nav>
