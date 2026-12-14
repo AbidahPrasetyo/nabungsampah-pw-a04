@@ -1,43 +1,70 @@
-</main>
+document.addEventListener('DOMContentLoaded', function () {
+    function formatIdr(value) {
+        const num = Number(value) || 0;
+        return 'Rp ' + new Intl.NumberFormat('id-ID').format(num);
+    }
 
-    <footer class="px-4 px-lg-5 py-3 text-center text-secondary small border-top bg-white no-print">
-        &copy; <?= date('Y') ?> <strong>NabungSampah</strong> &mdash; Sistem Pemetaan &amp; Penjemputan Bank Sampah Komplek Perumahan Puri Indah (Kelompok 4 - D4 MI 2025A)
-    </footer>
-</div> <!-- Tutup .app-main -->
-</div> <!-- Tutup .app-wrapper -->
+    function triggerWireframeModal(title, message, type = 'danger') {
+        if (typeof window.showPopupModal === 'function') {
+            window.showPopupModal(title, message, type);
+            return;
+        }
+        alert(title + ': ' + message);
+    }
 
-<?php
-$flash = $_SESSION['flash'] ?? null;
-unset($_SESSION['flash']);
-?>
-<!-- Modal Pop-up Notifikasi Berhasil/Gagal (Sesuai Wireframe Halaman 16) -->
-<div class="modal fade" id="feedbackModal" tabindex="-1" aria-hidden="true"
-     data-autoshow="<?= $flash ? 'true' : 'false' ?>">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
-        <div class="modal-content border-0 shadow-lg" style="border-radius: 1.75rem;">
-            <div class="modal-body text-center p-4">
-                <div id="feedbackModalIcon"
-                     class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle <?= ($flash['type'] ?? 'success') === 'success' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' ?>"
-                     style="width: 68px; height: 68px;">
-                    <i class="bi <?= ($flash['type'] ?? 'success') === 'success' ? 'bi-check-lg fs-1' : 'bi-exclamation-triangle-fill fs-2' ?>"></i>
-                </div>
-                <h5 id="feedbackModalTitle" class="font-black-title text-dark mb-2">
-                    <?= htmlspecialchars($flash['title'] ?? 'Informasi') ?>
-                </h5>
-                <p id="feedbackModalMessage" class="text-secondary small mb-4">
-                    <?= htmlspecialchars($flash['message'] ?? '') ?>
-                </p>
-                <button type="button" class="btn btn-ns-primary w-100 rounded-pill py-2" data-bs-dismiss="modal">
-                    OK
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
+    document.querySelectorAll('.admin-user-form').forEach((form) => {
+        form.addEventListener('submit', function (e) {
+            const nama = (form.querySelector('[name="nama"]')?.value || '').trim();
+            const email = (form.querySelector('[name="email"]')?.value || '').trim();
+            const noHp = (form.querySelector('[name="no_hp"]')?.value || '').trim();
+            const alamat = (form.querySelector('[name="alamat"]')?.value || '').trim();
+            const passInput = form.querySelector('[name="password"]');
+            const isRequiredPass = passInput && passInput.hasAttribute('required');
+            const password = (passInput?.value || '').trim();
 
-<!-- Bootstrap 5.3 JS Bundle -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<!-- Custom App JS -->
-<script src="<?= BASE_URL ?>/public/assets/js/app.js"></script>
-</body>
-</html>
+            if (!nama || !email || !noHp || !alamat || (isRequiredPass && !password)) {
+                e.preventDefault();
+                triggerWireframeModal('Kolom Wajib Diisi', 'Seluruh kolom data pengguna wajib dilengkapi sebelum menyimpan.', 'danger');
+                return;
+            }
+
+            if (!email.includes('@')) {
+                e.preventDefault();
+                triggerWireframeModal('Format Email Salah', "Alamat email harus mengandung simbol '@' yang valid.", 'danger');
+            }
+        });
+    });
+
+    document.querySelectorAll('.admin-tariff-form').forEach((form) => {
+        const priceInput = form.querySelector('.tariff-price-input');
+        const previewEl = form.querySelector('.tariff-price-preview');
+
+        if (priceInput && previewEl) {
+            priceInput.addEventListener('input', function () {
+                const val = parseInt(this.value || '0', 10);
+                previewEl.textContent = 'Preview: ' + formatIdr(Math.max(0, val)) + ' / Kg';
+            });
+        }
+
+        form.addEventListener('submit', function (e) {
+            const harga = parseInt(priceInput?.value || '0', 10);
+            if (isNaN(harga) || harga <= 0) {
+                e.preventDefault();
+                triggerWireframeModal('Nominal Tarif Tidak Valid', 'Tarif sampah per Kg harus lebih besar dari Rp 0.', 'danger');
+            }
+        });
+    });
+
+    const roleFilter = document.getElementById('adminRoleFilter');
+    const usersTable = document.getElementById('adminUsersTable');
+
+    if (roleFilter && usersTable) {
+        roleFilter.addEventListener('change', function () {
+            const selectedRole = this.value;
+            usersTable.querySelectorAll('tbody tr[data-user-role]').forEach((row) => {
+                const rowRole = row.getAttribute('data-user-role');
+                row.style.display = (selectedRole === 'all' || rowRole === selectedRole) ? '' : 'none';
+            });
+        });
+    }
+});
