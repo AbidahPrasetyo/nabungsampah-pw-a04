@@ -1,6 +1,8 @@
-<?php $activeMenu = $activeMenu ?? 'dashboard'; ?>
+<?php
+$activeMenu = $activeMenu ?? 'dashboard';
+$userRole   = $_SESSION['user']['role'] ?? 'warga';
+?>
 <aside id="appSidebar" class="app-sidebar no-print">
-    <!-- Logo Brand -->
     <div class="d-flex align-items-center px-4" style="height: 84px;">
         <div class="bg-ns-primary-soft p-2 rounded-3 me-3">
             <i class="bi bi-recycle fs-3 text-ns-primary"></i>
@@ -8,32 +10,41 @@
         <span class="fs-4 font-black-title text-ns-primary">NabungSampah</span>
     </div>
 
-    <!-- Menu Utama Warga -->
     <nav class="flex-grow-1 px-3 py-3 d-flex flex-column gap-2">
         <small class="px-3 text-uppercase fw-bold text-secondary" style="font-size: 0.72rem; letter-spacing: 0.06em;">
-            Menu Utama
+            Menu <?= htmlspecialchars(ucfirst($userRole)) ?>
         </small>
 
-        <a href="<?= BASE_URL ?>/index.php?page=warga-dashboard"
-           class="nav-link-bento <?= $activeMenu === 'dashboard' ? 'active' : '' ?>">
-            <i class="bi bi-grid-1x2-fill fs-5"></i>
-            <span>Dashboard</span>
-        </a>
-
-        <a href="<?= BASE_URL ?>/index.php?page=warga-request"
-           class="nav-link-bento <?= $activeMenu === 'request' ? 'active' : '' ?>">
-            <i class="bi bi-truck fs-5"></i>
-            <span>Request Penjemputan</span>
-        </a>
-
-        <a href="<?= BASE_URL ?>/index.php?page=warga-riwayat"
-           class="nav-link-bento <?= $activeMenu === 'riwayat' ? 'active' : '' ?>">
-            <i class="bi bi-clock-history fs-5"></i>
-            <span>Riwayat Setoran</span>
-        </a>
+        <?php if ($userRole === 'warga'): ?>
+            <a href="<?= BASE_URL ?>/index.php?page=warga-dashboard"
+               class="nav-link-bento <?= $activeMenu === 'dashboard' ? 'active' : '' ?>">
+                <i class="bi bi-grid-1x2-fill fs-5"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=warga-request"
+               class="nav-link-bento <?= $activeMenu === 'request' ? 'active' : '' ?>">
+                <i class="bi bi-truck fs-5"></i>
+                <span>Request Penjemputan</span>
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=warga-riwayat"
+               class="nav-link-bento <?= $activeMenu === 'riwayat' ? 'active' : '' ?>">
+                <i class="bi bi-clock-history fs-5"></i>
+                <span>Riwayat Setoran</span>
+            </a>
+        <?php elseif ($userRole === 'pengelola'): ?>
+            <a href="<?= BASE_URL ?>/index.php?page=pengelola-dashboard"
+               class="nav-link-bento <?= $activeMenu === 'pengelola-dashboard' ? 'active' : '' ?>">
+                <i class="bi bi-pencil-square fs-5"></i>
+                <span>Input Setor Langsung</span>
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=pengelola-riwayat"
+               class="nav-link-bento <?= $activeMenu === 'pengelola-riwayat' ? 'active' : '' ?>">
+                <i class="bi bi-journal-text fs-5"></i>
+                <span>Riwayat &amp; Detail Setoran</span>
+            </a>
+        <?php endif; ?>
     </nav>
 
-    <!-- Footer Sidebar -->
     <div class="p-3 border-top">
         <a href="<?= BASE_URL ?>/index.php?page=logout"
            class="nav-link-bento text-danger">
