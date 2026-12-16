@@ -91,11 +91,10 @@ CREATE TABLE deposit_items (
 -- Hash di bawah adalah Bcrypt valid untuk password: password
 -- ==========================================================
 INSERT INTO `users` (`id_users`, `nama`, `email`, `password`, `no_hp`, `alamat`, `role`, `status`, `failed_attempts`, `last_login`, `created_at`) VALUES
-(5, 'sasasurender', 'sasasurender@puriindah.id', '$2y$10$P4LLW52DHIlz3Gqi7...', '081234567891', 'Pos Bank Sampah Puri Indah', 'warga', 'aktif', 0, '2026-12-15 12:42:39', '2026-12-15 12:42:21'),
-(6, 'jungkok', 'jungkok@puriindah.id', '$2y$10$HKhm5qA7n3jz/0oC\'...', '098376453211', 'Pos Bank Sampah Puri Indah', 'warga', 'aktif', 0, '2026-12-15 12:44:40', '2026-12-15 12:44:08'),
-(7, 'dindamulet', 'dindamulet@puriindah.id', '$2y$10$K6shGwjO4vhdPCl6\\...', '08733678299', 'Pos Bank Sampah Puri Indah', 'warga', 'aktif', 0, '2026-12-15 12:45:54', '2026-12-15 12:45:31'),
-(8, 'zaskiaimoet00', 'zaskia@puriindah.id', '$2y$10$yOeDJGw1uRJKQu6...', '08639902773', 'JL.KetintangMadya', 'warga', 'aktif', 0, '2026-12-15 12:47:42', '2026-12-15 12:47:28');
-
+(1, 'sasasurender', 'sasasurender@puriindah.id', '$2y$10$P4LLW52DHIlz3Gqi7...', '081234567891', 'Pos Bank Sampah Puri Indah', 'warga', 'aktif', 0, '2026-12-15 12:42:39', '2026-12-15 12:42:21'),
+(2, 'jungkok', 'jungkok@puriindah.id', '$2y$10$HKhm5qA7n3jz/0oC\'...', '098376453211', 'Pos Bank Sampah Puri Indah', 'warga', 'aktif', 0, '2026-12-15 12:44:40', '2026-12-15 12:44:08'),
+(3, 'dindamulet', 'dindamulet@puriindah.id', '$2y$10$K6shGwjO4vhdPCl6\\...', '08733678299', 'Pos Bank Sampah Puri Indah', 'warga', 'aktif', 0, '2026-12-15 12:45:54', '2026-12-15 12:45:31'),
+(4, 'zaskiaimoet00', 'zaskia@puriindah.id', '$2y$10$yOeDJGw1uRJKQu6...', '08639902773', 'JL.KetintangMadya', 'warga', 'aktif', 0, '2026-12-15 12:47:42', '2026-12-15 12:47:28');
 INSERT INTO waste_types (id_jenis, nama_jenis, deskripsi) VALUES
 (1, 'Botol Plastik', 'Botol kemasan minuman berbahan plastik PET/HDPE'),
 (2, 'Galon Plastik', 'Galon air mineral bekas berbahan plastik keras'),

@@ -63,14 +63,6 @@ $activeTab = $activeTab ?? 'login';
                     <i class="bi bi-box-arrow-in-right me-2"></i>Masuk ke Sistem
                 </button>
             </form>
-
-            <div class="mt-4 p-3 rounded-4 bg-light small text-secondary">
-                <div class="fw-bold text-ns-primary mb-1">Akun Demo Pengujian (Password: <code>123456</code>):</div>
-                <div>&bull; Warga: <code>abidah@puriindah.id</code></div>
-                <div>&bull; Pengelola: <code>pengelola@puriindah.id</code></div>
-                <div>&bull; Kurir: <code>kurir@puriindah.id</code></div>
-                <div>&bull; Admin: <code>admin@puriindah.id</code></div>
-            </div>
         </div>
 
         <!-- PANEL 2: FORM REGISTRASI WARGA -->
