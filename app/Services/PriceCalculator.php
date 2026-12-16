@@ -45,16 +45,16 @@ class PriceCalculator
     }
 
     /**
-     * Menghitung rincian multi-item setoran, total harga kotor/bersih, dan potongan ongkos jemput
+     * Menghitung rincian multi-item setoran, total harga bruto, dan tambahan ongkos jemput
      *
      * @param array  $rawItems Array berisi ['jenis_id' => int, 'kondisi' => 'bersih'|'kotor', 'berat' => float]
      * @param string $metode   'Langsung' atau 'Penjemputan'
      */
     public function calculateDeposit(array $rawItems, string $metode = 'Langsung'): array
     {
-        $priceMap      = $this->getActivePriceMap();
-        $calculated    = [];
-        $totalHarga    = 0;
+        $priceMap   = $this->getActivePriceMap();
+        $calculated = [];
+        $totalHarga = 0;
 
         foreach ($rawItems as $item) {
             $jenisId = (int)($item['jenis_id'] ?? 0);
@@ -83,14 +83,14 @@ class PriceCalculator
             ];
         }
 
-        $potonganJemput = ($metode === 'Penjemputan') ? self::ONGKOS_JEMPUT_FLAT : 0;
-        $totalBersih    = max(0, $totalHarga - $potonganJemput);
+        $tarifJemput = ($metode === 'Penjemputan') ? self::ONGKOS_JEMPUT_FLAT : 0;
+        $totalAkhir  = ($totalHarga > 0) ? ($totalHarga + $tarifJemput) : 0;
 
         return [
             'items'           => $calculated,
             'total_harga'     => $totalHarga,
-            'potongan_jemput' => $potonganJemput,
-            'total_bersih'    => $totalBersih,
+            'potongan_jemput' => $tarifJemput,
+            'total_bersih'    => $totalAkhir,
         ];
     }
 }

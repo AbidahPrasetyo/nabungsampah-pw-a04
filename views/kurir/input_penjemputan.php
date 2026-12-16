@@ -26,7 +26,7 @@
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
             <div>
                 <h2 class="h5 font-black-title text-ns-primary mb-1">Input Data Sampah Real-Time di Lokasi</h2>
-                <p class="text-secondary small mb-0">Sistem otomatis memotong tarif penjemputan flat <strong>Rp2.000</strong> dari total hasil penimbangan.</p>
+                <p class="text-secondary small mb-0">Sistem otomatis menambahkan tarif penjemputan flat <strong>Rp2.000</strong> ke total hasil penimbangan.</p>
             </div>
             <button type="button" id="btnAddWasteRow" class="btn btn-ns-outline rounded-pill px-4 py-2 align-self-start">
                 <i class="bi bi-plus-circle me-1"></i> Tambah Baris Sampah
@@ -86,11 +86,11 @@
                 <div class="col-12 col-md-7">
                     <div class="small text-secondary">
                         <div>Total Nilai Sampah (Bruto): <strong id="previewTotalBruto">Rp 0</strong></div>
-                        <div>Potongan Tarif Penjemputan Flat: <strong class="text-danger">-Rp 2.000</strong></div>
+                        <div>Tambahan Tarif Penjemputan Flat: <strong class="text-success">+Rp 2.000</strong></div>
                     </div>
                 </div>
                 <div class="col-12 col-md-5 text-md-end">
-                    <div class="small text-secondary fw-semibold">Total Nominal Bersih Diterima Warga</div>
+                    <div class="small text-secondary fw-semibold">Total Nominal Akhir (Termasuk Tarif Jemput)</div>
                     <div class="h3 font-black-title text-ns-primary mb-0" id="previewTotalBersih">Rp 0</div>
                 </div>
             </div>

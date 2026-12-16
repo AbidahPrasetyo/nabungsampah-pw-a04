@@ -1,3 +1,4 @@
+-- 1. Tabel users
 CREATE DATABASE IF NOT EXISTS db_nabungsampah CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE db_nabungsampah;
 
@@ -88,13 +89,52 @@ CREATE TABLE deposit_items (
 
 -- ==========================================================
 -- DATA AWAL (SEEDER) UNTUK PENGUJIAN SISTEM
--- Hash di bawah adalah Bcrypt valid untuk password: password
+-- Password default untuk semua akun di bawah: password
 -- ==========================================================
-INSERT INTO `users` (`id_users`, `nama`, `email`, `password`, `no_hp`, `alamat`, `role`, `status`, `failed_attempts`, `last_login`, `created_at`) VALUES
-(1, 'sasasurender', 'sasasurender@puriindah.id', '$2y$10$P4LLW52DHIlz3Gqi7...', '081234567891', 'Pos Bank Sampah Puri Indah', 'warga', 'aktif', 0, '2026-12-15 12:42:39', '2026-12-15 12:42:21'),
-(2, 'jungkok', 'jungkok@puriindah.id', '$2y$10$HKhm5qA7n3jz/0oC\'...', '098376453211', 'Pos Bank Sampah Puri Indah', 'warga', 'aktif', 0, '2026-12-15 12:44:40', '2026-12-15 12:44:08'),
-(3, 'dindamulet', 'dindamulet@puriindah.id', '$2y$10$K6shGwjO4vhdPCl6\\...', '08733678299', 'Pos Bank Sampah Puri Indah', 'warga', 'aktif', 0, '2026-12-15 12:45:54', '2026-12-15 12:45:31'),
-(4, 'zaskiaimoet00', 'zaskia@puriindah.id', '$2y$10$yOeDJGw1uRJKQu6...', '08639902773', 'JL.KetintangMadya', 'warga', 'aktif', 0, '2026-12-15 12:47:42', '2026-12-15 12:47:28');
+INSERT INTO users (id_users, nama, email, password, role, no_hp, alamat, created_at)
+VALUES 
+(
+    1,
+    'Administrator Sistem',
+    'admin@nabungsampah.test',
+    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+    'admin',
+    '081200000001',
+    'Kantor Pusat NabungSampah',
+    NOW()
+),
+(
+    2,
+    'Pengelola Bank Sampah',
+    'pengelola@nabungsampah.test',
+    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+    'pengelola',
+    '081200000002',
+    'Unit Bank Sampah Melati',
+    NOW()
+),
+(
+    3,
+    'Kurir Penjemputan',
+    'kurir@nabungsampah.test',
+    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+    'kurir',
+    '081200000003',
+    'Pos Operasional Kurir',
+    NOW()
+),
+(
+    4,
+    'Abidah Azka',
+    'warga@nabungsampah.test',
+    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+    'warga',
+    '081234567890',
+    'Komplek Perumahan Puri Indah Blok A-04',
+    NOW()
+)
+ON DUPLICATE KEY UPDATE email = email;
+
 INSERT INTO waste_types (id_jenis, nama_jenis, deskripsi) VALUES
 (1, 'Botol Plastik', 'Botol kemasan minuman berbahan plastik PET/HDPE'),
 (2, 'Galon Plastik', 'Galon air mineral bekas berbahan plastik keras'),
@@ -108,16 +148,16 @@ INSERT INTO waste_prices (jenis_id, kondisi, harga, status) VALUES
 (3, 'bersih', 2500, 'aktif'),
 (3, 'kotor', 2000, 'aktif');
 
--- Data dummy riwayat setoran & request penjemputan milik Abidah (id_users = 1)
+-- Data dummy riwayat setoran & request penjemputan milik Warga (id_users = 4)
 INSERT INTO pickup_requests (id_request, warga_id, kurir_id, alamat_jemput, catatan, tarif_jemput, status, tgl_request) VALUES
-(1, 1, 3, 'Komplek Perumahan Puri Indah Blok A-04', 'Botol Plastik bersih 1 karung', 2000, 'Selesai', '2026-10-12'),
-(2, 1, 3, 'Komplek Perumahan Puri Indah Blok A-04', 'Galon Plastik bersih 2 buah', 2000, 'Selesai', '2026-09-28'),
-(3, 1, NULL, 'Komplek Perumahan Puri Indah Blok A-04', 'Kardus bekas pindahan & botol plastik di teras', 2000, 'Menunggu', CURDATE());
+(1, 4, 3, 'Komplek Perumahan Puri Indah Blok A-04', 'Botol Plastik bersih 1 karung', 2000, 'Selesai', '2026-10-12'),
+(2, 4, 3, 'Komplek Perumahan Puri Indah Blok A-04', 'Galon Plastik bersih 2 buah', 2000, 'Selesai', '2026-09-28'),
+(3, 4, NULL, 'Komplek Perumahan Puri Indah Blok A-04', 'Kardus bekas pindahan & botol plastik di teras', 2000, 'Menunggu', CURDATE());
 
 INSERT INTO deposits (id_deposit, warga_id, petugas_id, pickup_id, metode, tgl_setor, total_harga, potongan_jemput, total_bersih) VALUES
-(1, 1, 3, 1, 'Penjemputan', '2026-10-12', 15000, 2000, 13000),
-(2, 1, 2, NULL, 'Langsung', '2026-10-05', 16400, 0, 16400),
-(3, 1, 3, 2, 'Penjemputan', '2026-09-28', 10000, 2000, 8000);
+(1, 4, 3, 1, 'Penjemputan', '2026-10-12', 15000, 2000, 17000),
+(2, 4, 2, NULL, 'Langsung', '2026-10-05', 16400, 0, 16400),
+(3, 4, 3, 2, 'Penjemputan', '2026-09-28', 10000, 2000, 12000);
 
 INSERT INTO deposit_items (deposit_id, jenis_id, kondisi, berat, harga_satuan, subtotal) VALUES
 (1, 1, 'bersih', 5.00, 3000, 15000),

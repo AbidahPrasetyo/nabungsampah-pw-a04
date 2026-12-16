@@ -54,7 +54,7 @@ class KurirController
 
         $pageTitle      = 'Input Sampah Real-Time - NabungSampah';
         $headerTitle    = 'Pendataan Penjemputan Real-Time';
-        $headerSubtitle = 'Input rincian sampah di lokasi warga. Tarif penjemputan flat Rp2.000 dipotong otomatis.';
+        $headerSubtitle = 'Input rincian sampah di lokasi warga. Tarif penjemputan flat Rp2.000 ditambahkan otomatis.';
         $activeMenu     = 'kurir-dashboard';
 
         require __DIR__ . '/../../views/kurir/input_penjemputan.php';
@@ -118,7 +118,7 @@ class KurirController
             $_SESSION['flash'] = [
                 'type'    => 'success',
                 'title'   => 'Penjemputan Selesai',
-                'message' => "Total sampah Rp {$brutoFormatted} dipotong tarif jemput Rp 2.000. Total nominal bersih warga: Rp {$bersihFormatted}.",
+                'message' => "Total sampah Rp {$brutoFormatted} ditambah tarif jemput Rp 2.000. Total nominal akhir: Rp {$bersihFormatted}.",
             ];
         } catch (Throwable $e) {
             $_SESSION['flash'] = [

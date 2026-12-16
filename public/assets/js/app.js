@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function () {
             subtotalCell.textContent = formatRupiah(subtotal);
         });
 
-        const totalBersih = Math.max(0, totalBruto - pickupFee);
+        const totalBersih = totalBruto > 0 ? (totalBruto + pickupFee) : 0;
         const brutoEl = document.getElementById('previewTotalBruto');
         const bersihEl = document.getElementById('previewTotalBersih');
 
